@@ -7,8 +7,13 @@ Registrar cada archivo al cargarlo. Estado: Pendiente / Validado / Con observaci
 | meta_Ene-Mar_25.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2025-01-01 a 2025-03-31 | Diaria × campaña × conjunto × anuncio | USD | Final | Ninguno visible | Validado | 892 filas, $32,215.80 |
 | meta_Abr-Jun_25.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2025-04-01 a 2025-06-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 1,330 filas, $53,637.97 |
 | meta_Jul-Set_25.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2025-07-01 a 2025-09-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 1,426 filas, $67,853.00 |
+| meta_Oct-Dic_25.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2025-10-01 a 2025-12-31 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 1,815 filas, $99,886.39 |
 | meta_Ene-Mar_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-01-01 a 2026-03-31 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 1,723 filas, $134,377.09 |
 | meta_Abr-Jun_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-04-01 a 2026-06-30 | Diaria × anuncio | USD | Final | Ninguno visible | Con observaciones | 2,474 filas, $131,972.51. Sin filas el 2026-06-21 |
+| meta_Jul-Set_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-07-01 a 2026-09-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 3,395 filas, $123,657.16. Nueva nomenclatura `pe-performance-<objetivo>-...` |
+| hs_pipeline-mofu_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Creación 2025-01-02 a 2026-12-01 | Negocio MEL (pipeline PE - MOFU SDR) | — | Corte 2026-12-01 | Pipeline MOFU PE | Validado | 10,116 negocios únicos. 5 etapas. Sin propiedad Estrategia MOFU |
+| hs_negocios-mel-calificados_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Paso a calificado 2025-01-08 a 2026-11-30 | Negocio MEL calificado | — | Corte 2026-12-01 | Etapa = Calificado (PE - MOFU SDR) | Validado | 857 negocios; 846 están en el pipeline (11 creados antes de 2025) |
+| hs_clientes-cerrados_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Cierre 2025-01-07 a 2026-11-30 | Negocio de venta cerrado | Por confirmar | Corte 2026-12-01 | Etapa = Cerrado (PE Buk - Sales) | Con observaciones | 869 cierres. Moneda y tipo de valor (MRR?) por confirmar. Sin vínculo por ID con negocios MEL |
 
 ## Archivos prioritarios pendientes
 
@@ -42,3 +47,11 @@ Registrar cada archivo al cargarlo. Estado: Pendiente / Validado / Con observaci
 - CTR disponible: CTR único de enlace (clics únicos en el enlace / impresiones).
 - Huecos de cobertura Meta: oct–dic 2025 y jul–nov 2026.
 - Clasificación preliminar en `diccionario-campanas.csv`: 70 incluidas, 11 excluidas, 24 por revisar.
+
+## Notas de validación — tanda 2
+
+- Meta Ads ahora cubre ene-2025 a set-2026 completo (salvo 2026-06-21). Falta oct–nov 2026.
+- Desde jul-2026 Meta usa nomenclatura nueva; las campañas `pe-performance-eventos-evento-webinar-*` sugieren que los webinars se tratan como eventos (pendiente de confirmar).
+- HubSpot: los archivos no se versionan porque el repositorio es público (.gitignore).
+- Los cierres no comparten Record ID con el pipeline MOFU: son negocios del pipeline de Sales. Para vincular MEL → OPP → cierre se necesita el reporte de oportunidades o una propiedad de asociación.
+- Ningún reporte trae la propiedad `Estrategia MOFU`.
