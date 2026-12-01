@@ -1,3 +1,5 @@
 # Datos HubSpot: nunca versionar (repositorio público)
 02-data-paid-hubspot/hubspot/*.xlsx
 02-data-paid-hubspot/hubspot/*.csv
+# Repositorio público: no versionar nuevos exports crudos hasta que sea privado
+02-data-paid-hubspot/meta-ads/meta_Oct-Nov_26.xlsx

@@ -11,6 +11,11 @@ Registrar cada archivo al cargarlo. Estado: Pendiente / Validado / Con observaci
 | meta_Ene-Mar_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-01-01 a 2026-03-31 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 1,723 filas, $134,377.09 |
 | meta_Abr-Jun_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-04-01 a 2026-06-30 | Diaria × anuncio | USD | Final | Ninguno visible | Con observaciones | 2,474 filas, $131,972.51. Sin filas el 2026-06-21 |
 | meta_Jul-Set_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-07-01 a 2026-09-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 3,395 filas, $123,657.16. Nueva nomenclatura `pe-performance-<objetivo>-...` |
+| meta_Oct-Nov_26.xlsx (no versionado) | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-10-01 a 2026-11-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 2,363 filas, $84,853.42 |
+| hs_leads_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Entrada a Lead 2025-01-02 a 2026-12-01 | Contacto | — | Corte 2026-12-01 | Leads PE | Validado | 28,089 contactos únicos; Lead FIT Sí = 10,646 |
+| hs_mels_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Entrada a MEL 2025-01-02 a 2026-12-01 | Contacto | — | Corte 2026-12-01 | MELs PE | Validado | 11,676 contactos. Estrategia MOFU nunca True a nivel contacto |
+| hs_mqls_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Entrada a MQL 2025-01-02 a 2026-12-01 | Contacto | — | Corte 2026-12-01 | MQLs PE | Validado | 7,685 contactos. Etapa de Seguimiento incluye No califica (34.3%) |
+| hs_opps-inbound_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Primera reunión realizada 2025-01-02 a 2026-11-30 | Negocio Sales | Por confirmar | Corte 2026-12-01 | Equipo de origen = Marketing - Inbound | Validado | 3,588 OPPs; Estrategia MOFU True = 803; 807 cerradas |
 | hs_pipeline-mofu_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Creación 2025-01-02 a 2026-12-01 | Negocio MEL (pipeline PE - MOFU SDR) | — | Corte 2026-12-01 | Pipeline MOFU PE | Validado | 10,116 negocios únicos. 5 etapas. Sin propiedad Estrategia MOFU |
 | hs_negocios-mel-calificados_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Paso a calificado 2025-01-08 a 2026-11-30 | Negocio MEL calificado | — | Corte 2026-12-01 | Etapa = Calificado (PE - MOFU SDR) | Validado | 857 negocios; 846 están en el pipeline (11 creados antes de 2025) |
 | hs_clientes-cerrados_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Cierre 2025-01-07 a 2026-11-30 | Negocio de venta cerrado | Por confirmar | Corte 2026-12-01 | Etapa = Cerrado (PE Buk - Sales) | Con observaciones | 869 cierres. Moneda y tipo de valor (MRR?) por confirmar. Sin vínculo por ID con negocios MEL |
@@ -55,3 +60,11 @@ Registrar cada archivo al cargarlo. Estado: Pendiente / Validado / Con observaci
 - HubSpot: los archivos no se versionan porque el repositorio es público (.gitignore).
 - Los cierres no comparten Record ID con el pipeline MOFU: son negocios del pipeline de Sales. Para vincular MEL → OPP → cierre se necesita el reporte de oportunidades o una propiedad de asociación.
 - Ningún reporte trae la propiedad `Estrategia MOFU`.
+
+## Notas de validación — tanda 3
+
+- OPP fechada por `Fecha Primera Reunion Realizada` (hipótesis: es la definición oficial de OPP; por confirmar).
+- 807 de los 869 cierres están en el reporte de OPPs Inbound (mismo Record ID). Los 62 restantes no tienen equipo de origen Marketing - Inbound.
+- `Estrategia MOFU` existe en OPPs (negocio). En MELs (contacto) viene vacía o False: usar la de negocio.
+- Canonical Channel / Campaign ID solo cubren parte del periodo (muchos vacíos): no sirven solos para atribución histórica.
+- Meta Ads queda completo ene-2025 a nov-2026 (salvo 2026-06-21).
