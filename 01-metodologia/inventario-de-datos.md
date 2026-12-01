@@ -12,6 +12,9 @@ Registrar cada archivo al cargarlo. Estado: Pendiente / Validado / Con observaci
 | meta_Abr-Jun_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-04-01 a 2026-06-30 | Diaria × anuncio | USD | Final | Ninguno visible | Con observaciones | 2,474 filas, $131,972.51. Sin filas el 2026-06-21 |
 | meta_Jul-Set_26.xlsx | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-07-01 a 2026-09-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 3,395 filas, $123,657.16. Nueva nomenclatura `pe-performance-<objetivo>-...` |
 | meta_Oct-Nov_26.xlsx (no versionado) | 02-data-paid-hubspot/meta-ads | Meta Ads | 2026-10-01 a 2026-11-30 | Diaria × anuncio | USD | Final | Ninguno visible | Validado | 2,363 filas, $84,853.42 |
+| gads_conversion-actions.csv (no versionado) | 02-data-paid-hubspot/google-ads | Google Ads | 2025-01-01 a 2026-12-01 | Diaria × campaña | USD | Final (1-dic parcial) | Solo 5 campañas Search | Con observaciones | $521,444. Sin clics (solo CTR). Faltan campañas pausadas/eliminadas: ago–nov 2026 cubre $141.4K vs $157.6K de la cuenta (-10%). Faltan 3 días |
+| gads_search-terms.csv (no versionado) | 02-data-paid-hubspot/google-ads | Google Ads | ago–nov 2026 | Mensual × término × keyword | USD | Final | — | Validado | 74,972 filas incl. filas Total. Términos = $80.2K (51% del gasto; el resto es "Other search terms") |
+| gads_landing-pages.csv (no versionado) | 02-data-paid-hubspot/google-ads | Google Ads | ago–nov 2026 | Diaria × acción de conversión × landing | USD | Final | — | Con observaciones | Costo no segmentable por acción (0 en filas). 13 acciones de conversión |
 | hs_leads_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Entrada a Lead 2025-01-02 a 2026-12-01 | Contacto | — | Corte 2026-12-01 | Leads PE | Validado | 28,089 contactos únicos; Lead FIT Sí = 10,646 |
 | hs_mels_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Entrada a MEL 2025-01-02 a 2026-12-01 | Contacto | — | Corte 2026-12-01 | MELs PE | Validado | 11,676 contactos. Estrategia MOFU nunca True a nivel contacto |
 | hs_mqls_2026-12-01.xlsx | 02-data-paid-hubspot/hubspot (no versionado) | HubSpot | Entrada a MQL 2025-01-02 a 2026-12-01 | Contacto | — | Corte 2026-12-01 | MQLs PE | Validado | 7,685 contactos. Etapa de Seguimiento incluye No califica (34.3%) |
@@ -68,3 +71,9 @@ Registrar cada archivo al cargarlo. Estado: Pendiente / Validado / Con observaci
 - `Estrategia MOFU` existe en OPPs (negocio). En MELs (contacto) viene vacía o False: usar la de negocio.
 - Canonical Channel / Campaign ID solo cubren parte del periodo (muchos vacíos): no sirven solos para atribución histórica.
 - Meta Ads queda completo ene-2025 a nov-2026 (salvo 2026-06-21).
+
+## Notas de validación — tanda 4 (Google Ads)
+
+- El reporte de campañas incluye solo 5 campañas con nombre actual. HubSpot muestra MQLs/OPPs de campañas que no están (sistemasdeplanillas-broad, firmaelectronica-broad, softwarerrhh-phrase, evaluaciondesempeno-broad, planillas-phrase-2, nomina-phrase-1/2, people-analytics). Falta export con campañas pausadas y eliminadas.
+- Campañas renombradas jul–ago 2026 (equivalencia por fechas de inicio, por confirmar): controlasistencia-broad → asistencia-broad-ao; search-aon-brand-exact → brand-exact-ao; softwarerrhh-phrase-2 → software-integral-phrase-2-ao; admin-broad → admin-broad-ao.
+- Conversiones de Google mezclan acciones GA4 y offline de HubSpot: no se usan como MQLs.
